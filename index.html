@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store"><title>Sales Dashboard</title>
+<style>
+ body{font-family:Segoe UI,Roboto,Arial,sans-serif;background:#FFF8EC;color:#2B2B2B;margin:0;
+      display:flex;align-items:center;justify-content:center;min-height:90vh;text-align:center}
+ .card{background:#fff;border:1px solid #E6D5B8;border-radius:14px;padding:30px 26px;max-width:420px}
+ h1{color:#8B1E2D;font-size:1.5rem;margin:0 0 14px}
+ a.btn{display:inline-block;background:#8B1E2D;color:#fff;text-decoration:none;font-weight:600;
+       font-size:1.1rem;padding:13px 26px;border-radius:10px;margin-top:8px}
+ .small{font-size:.85rem;color:#6B6B6B;margin-top:14px}
+</style></head>
+<body><div class="card"><h1>Sales Dashboard</h1><div id="msg">Opening the dashboard&hellip;</div></div>
+<script>
+ // link.json is rewritten by start_public_dashboard.py whenever the dashboard link changes.
+ fetch("link.json?t=" + Date.now(), {cache: "no-store"})
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(d.url || "")) throw 0;
+    document.getElementById("msg").innerHTML =
+      '<a class="btn" href="' + d.url + '">Open Sales Dashboard</a>' +
+      '<div class="small">Sign in with your e-mail ID and password.<br>Link updated ' + (d.updated || "") + '</div>';
+    location.replace(d.url);
+  })
+  .catch(function () {
+    document.getElementById("msg").innerHTML =
+      "The dashboard is starting or offline.<br>Please try again in a few minutes, or contact the MIS team.";
+  });
+</script></body></html>
